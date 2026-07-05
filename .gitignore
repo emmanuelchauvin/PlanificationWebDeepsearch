@@ -1,0 +1,22 @@
+# Python virtual environment
+.venv/
+__pycache__/
+*.pyc
+
+# Local environment variables
+.env
+.env.*
+!.env.example
+
+# Databases
+*.sqlite3
+
+# Node modules & build files
+node_modules/
+web/node_modules/
+web/dist/
+
+# IDE and other configs
+.vscode/
+.idea/
+.DS_Store
