@@ -153,14 +153,24 @@ Le projet est divisé en deux parties : le backend (FastAPI) et le frontend (Rea
 ## 💡 Notes de Production et Publication Git
 
 ### Intégration Production Frontend
-Pour compiler le frontend et le servir directement depuis FastAPI :
-1. Compilez le frontend React :
-   ```bash
-   cd web
-   npm run build
-   ```
-   Cela va générer les fichiers statiques dans `web/dist`.
-2. Démarrez FastAPI. Au lancement, FastAPI détecte le dossier `web/dist` et sert la SPA directement sur la racine : `http://localhost:8000/`.
+Pour compiler le frontend et le lancer en production, deux approches sont possibles :
+
+1. **Via FastAPI (Recommandé)** :
+   - Compilez le frontend React :
+     ```bash
+     cd web
+     npm run build
+     ```
+   - Démarrez FastAPI. Au lancement, FastAPI détecte le dossier `web/dist` et sert la SPA directement sur la racine : `http://localhost:8000/`.
+
+2. **Via le mode Preview de Vite** :
+   - Lancez la prévisualisation après le build :
+     ```bash
+     cd web
+     npm run build
+     npm run preview
+     ```
+     La SPA sera alors disponible séparément sur **[http://localhost:4173](http://localhost:4173)**.
 
 ### Configuration Dépôt GitHub
 Le projet est initialisé et relié au dépôt suivant :
