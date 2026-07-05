@@ -14,7 +14,7 @@ L'application permet à un utilisateur de soumettre une requête de recherche we
    - Synthèse structurée en Markdown via **Gemini 2.5 Flash** (Google GenAI) ou **MiniMax-M2.7 / M3**.
 2. **Planification (Scheduler)** :
    - Planification robuste grâce à **APScheduler** (AsyncIOScheduler) persistée dans **SQLite**.
-   - Prise en charge des intervalles (en secondes/minutes/heures) ou expressions Cron standards (ex: `0 9 * * *`).
+   - Prise en charge des intervalles personnalisables (minutes au choix, heures, semaines) ou expressions Cron standards (ex: `0 9 * * *`).
    - Rechargement automatique des tâches planifiées au redémarrage du serveur.
 3. **Alertes par Email** :
    - Envoi de rapports formatés en HTML (avec conversion Markdown vers HTML) via SMTP.
@@ -96,6 +96,7 @@ Le projet est divisé en deux parties : le backend (FastAPI) et le frontend (Rea
 
 ### 2. Lancement du Frontend (React - `/web`)
 
+#### En mode développement :
 1. Naviguez dans le dossier `web` :
    ```bash
    cd web
@@ -111,6 +112,17 @@ Le projet est divisé en deux parties : le backend (FastAPI) et le frontend (Rea
 4. Ouvrez votre navigateur sur : [http://localhost:5173](http://localhost:5173)
 
 *Note : Toutes les requêtes `/api/...` effectuées par le frontend sont automatiquement redirigées vers le serveur FastAPI (`http://localhost:8000`) via le proxy configuré dans `vite.config.ts`.*
+
+#### En mode production (après build) :
+1. Compilez le frontend React :
+   ```bash
+   cd web
+   npm run build
+   ```
+   Cela génère les fichiers statiques de production dans `web/dist`.
+2. Lancez le frontend :
+   - **Option A (Recommandé - Via le serveur Backend FastAPI)** : Lancez ou relancez le serveur FastAPI (`uvicorn src.main:app --reload --port 8000`). Au démarrage, FastAPI détecte le dossier `web/dist` et sert directement la SPA sur **[http://localhost:8000](http://localhost:8000)**.
+   - **Option B (Vite preview)** : Dans le dossier `web`, lancez `npm run preview` pour démarrer un serveur local servant le build sur **[http://localhost:4173](http://localhost:4173)**.
 
 ---
 
@@ -138,8 +150,9 @@ Le projet est divisé en deux parties : le backend (FastAPI) et le frontend (Rea
 
 ---
 
-## 💡 Notes de Production
+## 💡 Notes de Production et Publication Git
 
+### Intégration Production Frontend
 Pour compiler le frontend et le servir directement depuis FastAPI :
 1. Compilez le frontend React :
    ```bash
@@ -148,3 +161,13 @@ Pour compiler le frontend et le servir directement depuis FastAPI :
    ```
    Cela va générer les fichiers statiques dans `web/dist`.
 2. Démarrez FastAPI. Au lancement, FastAPI détecte le dossier `web/dist` et sert la SPA directement sur la racine : `http://localhost:8000/`.
+
+### Configuration Dépôt GitHub
+Le projet est initialisé et relié au dépôt suivant :
+- **URL du Dépôt** : `https://github.com/emmanuelchauvin/PlanificationWebDeepsearch.git`
+- **Branche principale** : `main`
+
+Pour pousser vos modifications locales vers ce dépôt, utilisez la commande suivante dans votre terminal :
+```bash
+git push -u origin main
+```
