@@ -867,10 +867,9 @@ export default function App() {
                         <Calendar size={13} className="text-purple-400" />
                         Périodicité Scheduler
                       </label>
-                      <div className="grid grid-cols-4 gap-2">
+                      <div className="grid grid-cols-3 gap-2">
                         {[
                           { label: 'Minutes', val: 'minutes' },
-                          { label: '1 Heure', val: '3600' },
                           { label: 'Heures', val: 'hours' },
                           { label: 'Semaines', val: 'weeks' },
                         ].map((item) => (
@@ -1491,10 +1490,9 @@ export default function App() {
                   Planification
                 </label>
                 
-                <div className="grid grid-cols-4 gap-2 mb-3">
+                <div className="grid grid-cols-3 gap-2 mb-3">
                   {[
                     { label: 'Minutes', val: 'minutes' },
-                    { label: '1 Heure', val: '3600' },
                     { label: 'Heures', val: 'hours' },
                     { label: 'Semaines', val: 'weeks' },
                   ].map((item) => (
